@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "a4uOohlYRBU=",
+  "success": true,
+  "projectFilePath": "/Users/danilprakhov/RiderProjects/SD-HW-AntiPlagiarism-PrakhovDanil/AntiPlagiarism.Shared/AntiPlagiarism.Shared.csproj",
+  "expectedPackageFiles": [
+    "/Users/danilprakhov/.nuget/packages/microsoft.netcore.app.ref/8.0.11/microsoft.netcore.app.ref.8.0.11.nupkg.sha512",
+    "/Users/danilprakhov/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.11/microsoft.aspnetcore.app.ref.8.0.11.nupkg.sha512"
+  ],
+  "logs": []
+}

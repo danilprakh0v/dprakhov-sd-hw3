@@ -1,0 +1,42 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: AntiPlagiarism.Gateway/Dockerfile
+    ports:
+      - "5001:8080" # Внешний порт 5001 → внутренний 8080
+    depends_on:
+      - file-storing-service
+      - file-analysis-service
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+
+  file-storing-service:
+    build:
+      context: .
+      dockerfile: AntiPlagiarism.FileStoring/Dockerfile
+    ports:
+      - "5051:8080"
+    volumes:
+      - file_data:/app/uploads
+      - db_data:/app/data # <-- НОВЫЙ volume для БД
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - StoragePath=/app/uploads
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/files.db # <-- Путь к БД на volume
+
+  file-analysis-service:
+    build:
+      context: .
+      dockerfile: AntiPlagiarism.FileAnalysis/Dockerfile
+    ports:
+      - "5052:8080"
+    depends_on:
+      - file-storing-service
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - FileStoringServiceUrl=http://file-storing-service:8080
+
+volumes:
+  file_data:
+  db_data: # <-- Объявляем новый volume

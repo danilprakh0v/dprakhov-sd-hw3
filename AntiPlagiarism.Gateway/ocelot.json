@@ -1,0 +1,37 @@
+{
+    "Routes": [
+        {
+            "DownstreamPathTemplate": "/api/files/{everything}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "file-storing-service",
+                    "Port": 8080
+                }
+            ],
+            "UpstreamPathTemplate": "/files/{everything}",
+            "UpstreamHttpMethod": [
+                "Get",
+                "Post"
+            ]
+        },
+        {
+            "DownstreamPathTemplate": "/api/analysis/{everything}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "file-analysis-service",
+                    "Port": 8080
+                }
+            ],
+            "UpstreamPathTemplate": "/analysis/{everything}",
+            "UpstreamHttpMethod": [
+                "Get",
+                "Post"
+            ]
+        }
+    ],
+    "GlobalConfiguration": {
+        "BaseUrl": "http://localhost:5000"
+    }
+}

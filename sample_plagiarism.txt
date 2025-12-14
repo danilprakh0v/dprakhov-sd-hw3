@@ -1,0 +1,5 @@
+C# is a general-purpose, high-level multi-paradigm programming language. It encompasses static typing, strong typing, lexically scoped, imperative, declarative, functional, generic, object-oriented, and component-oriented programming disciplines.
+The language was designed by Anders Hejlsberg from Microsoft in 2000. It was later approved as an international standard by Ecma in 2002 and ISO in 2003. Microsoft introduced C# along with .NET Framework and Visual Studio.
+At the time, Microsoft had no open-source products. Later, a free and open-source project called Mono began, providing a cross-platform compiler for the language.
+Basically, C# is a great language developed by Microsoft and is now open-source and cross-platform.
+As of 2021, the most recent version is C# 10.0.
